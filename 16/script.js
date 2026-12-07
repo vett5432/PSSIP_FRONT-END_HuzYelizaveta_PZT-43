@@ -57,7 +57,7 @@ document.getElementById("iterate-object").addEventListener("click", function () 
 });
 
 const student = {
-    name: "Дмитрий",
+    name: "Лиза",
     course: {
         name: "ПССИП",
         group: {
