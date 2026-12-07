@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Арена — Битва героев</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Битва героев</h1>
+      <p>Выбери персонажа и победи противника!</p>
+    </header>
+
+    <section class="panel" id="selection">
+      <h2 class="section-title">Выбери своего героя</h2>
+      <p class="subtext">У каждого героя свой стиль атаки. Противник выбирается случайным образом.</p>
+      <div class="hero-options">
+        <button class="hero-choice" type="button" data-hero="warrior">
+          <strong>Воин</strong>
+          <span>120 здоровья. Обычные атаки.</span>
+        </button>
+        <button class="hero-choice" type="button" data-hero="mage">
+          <strong>Маг</strong>
+          <span>90 здоровья. Мощные атаки.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel arena" id="arena" aria-live="polite">
+      <div class="fighters">
+        <article class="fighter">
+          <p class="fighter-name" id="playerName">Герой</p>
+          <div class="fighter-type" id="playerType">Игрок</div>
+          <div class="fighter-emoji" id="playerEmoji">🛡️</div>
+          <div class="health-row"><span>Здоровье</span><strong id="playerHealthText">100 / 100</strong></div>
+          <div class="health-track"><div class="health-fill" id="playerHealthBar"></div></div>
+          <div class="mana" id="manaText"></div>
+        </article>
+        <div class="vs">VS</div>
+        <article class="fighter enemy">
+          <p class="fighter-name" id="enemyName">Противник</p>
+          <div class="fighter-type">Соперник</div>
+          <div class="fighter-emoji" id="enemyEmoji">👹</div>
+          <div class="health-row"><span>Здоровье</span><strong id="enemyHealthText">100 / 100</strong></div>
+          <div class="health-track"><div class="health-fill" id="enemyHealthBar"></div></div>
+        </article>
+      </div>
+
+      <div class="actions">
+        <button class="action-btn primary" id="attackBtn" type="button">Атаковать</button>
+        <button class="action-btn secondary" id="newBattleBtn" type="button">Новая битва</button>
+        <button class="action-btn secondary" id="changeHeroBtn" type="button">Сменить героя</button>
+      </div>
+
+      <div class="log">
+        <h3>История ходов</h3>
+        <ul class="log-list" id="battleLog">
+          <li>Битва начинается! Сделай первый ход.</li>
+        </ul>
+      </div>
+      <div class="result" id="result"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
