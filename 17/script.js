@@ -1,3 +1,4 @@
+
 class Fighter {
     #name;
     #health;
@@ -20,19 +21,38 @@ class Fighter {
     }
 
     heal(amount) {
-        this.#health = Math.min(100, this.#health + amount);
+        if (this.#health > 0) {
+            this.#health = Math.min(100, this.#health + amount);
+        }
     }
 }
 
+// Класс героя
 class Hero extends Fighter {
     act(action) {
-        if (action === "attack") return { damage: 20, healing: 0 };
-        if (action === "shield") return { damage: 8, healing: 0 };
+        if (action === "attack") {
+            return { damage: 20, healing: 0 };
+        }
+
+        if (action === "shield") {
+            return { damage: 8, healing: 0 };
+        }
+
         return { damage: 0, healing: 18 };
     }
 }
 
+// Класс дракона
 class Dragon extends Fighter {
+    act() {
+        const move = this.makeMove();
+
+        return {
+            damage: this.getDamage(move),
+            healing: 0
+        };
+    }
+
     makeMove() {
         return Math.random() > 0.35 ? "attack" : "fire";
     }
@@ -42,6 +62,7 @@ class Dragon extends Fighter {
     }
 }
 
+// Класс управления битвой
 class Battle {
     constructor(hero, dragon) {
         this.hero = hero;
@@ -49,13 +70,21 @@ class Battle {
     }
 
     static describeWinner(hero, dragon) {
-        if (hero.health === 0) return "Дракон победил.";
-        if (dragon.health === 0) return "Вы победили дракона!";
+        if (hero.health === 0) {
+            return "Дракон победил.";
+        }
+
+        if (dragon.health === 0) {
+            return "Вы победили дракона!";
+        }
+
         return "Битва продолжается.";
     }
 
     play(action) {
+        // Действие героя
         const heroAction = this.hero.act(action);
+
         this.hero.heal(heroAction.healing);
 
         if (heroAction.damage > 0) {
@@ -63,12 +92,17 @@ class Battle {
         }
 
         let enemyMessage = "";
+
+        // Ответная атака дракона
         if (this.dragon.health > 0) {
-            const enemyAction = this.dragon.makeMove();
+            const enemyAction = this.dragon.act();
+
             const damage = action === "shield"
-                ? Math.max(4, this.dragon.getDamage(enemyAction) - 8)
-                : this.dragon.getDamage(enemyAction);
+                ? Math.max(4, enemyAction.damage - 8)
+                : enemyAction.damage;
+
             this.hero.takeDamage(damage);
+
             enemyMessage = ` Дракон нанёс ${damage} урона.`;
         }
 
@@ -76,22 +110,32 @@ class Battle {
     }
 }
 
+// Создание объектов
 const hero = new Hero("Дмитрий", 100);
 const dragon = new Dragon("Огненный дракон", 100);
+
 const battle = new Battle(hero, dragon);
 
+// Получение HTML-элементов
 const statusElement = document.querySelector("#status");
 const heroHealthElement = document.querySelector("#hero-health");
 const dragonHealthElement = document.querySelector("#enemy-health");
 
+// Обработка нажатий кнопок
 document.querySelectorAll("[data-action]").forEach((button) => {
     button.addEventListener("click", () => {
+
+        // Проверка окончания игры
         if (hero.health === 0 || dragon.health === 0) {
-            statusElement.textContent = "Битва окончена. Обновите страницу для новой игры.";
+            statusElement.textContent =
+                "Битва окончена. Обновите страницу для новой игры.";
             return;
         }
 
+        // Выполнение игрового хода
         statusElement.textContent = battle.play(button.dataset.action);
+
+        // Обновление здоровья
         heroHealthElement.textContent = hero.health;
         dragonHealthElement.textContent = dragon.health;
     });
