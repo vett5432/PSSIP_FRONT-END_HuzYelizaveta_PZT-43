@@ -62,7 +62,7 @@ const student = {
         name: "ПССИП",
         group: {
             number: "ПЗТ-43",
-            year: 2
+            year: 4
         }
     }
 };
