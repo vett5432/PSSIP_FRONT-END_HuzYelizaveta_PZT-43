@@ -111,7 +111,7 @@ class Battle {
 }
 
 // Создание объектов
-const hero = new Hero("Дмитрий", 100);
+const hero = new Hero("Лиза", 100);
 const dragon = new Dragon("Огненный дракон", 100);
 
 const battle = new Battle(hero, dragon);
