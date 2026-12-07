@@ -1,0 +1,15 @@
+body {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 16px;
+    font-family: Arial, sans-serif;
+}
+
+label {
+    display: inline-block;
+    margin: 4px;
+}
+
+pre {
+    white-space: pre-wrap;
+}
